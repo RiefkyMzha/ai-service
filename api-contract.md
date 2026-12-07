@@ -47,7 +47,6 @@ Error validasi (422) mengikuti format Pydantic:
 | Item | Batas |
 |---|---|
 | `text_content` | 1–10.000 karakter |
-| `platform` | 1–50 karakter |
 | `kronologi_user` | 1–10.000 karakter |
 | Gambar | `image/jpeg`, `image/jpg`, `image/png`, `image/webp`; ≤ 15 MB (diverifikasi format asli, dioptimasi resolusi, & dibersihkan metadata/EXIF sebelum analisis) |
 | `phone_number` | `08…`, `628…`, atau `+628…`; total 8–15 digit |
@@ -140,13 +139,12 @@ Menganalisis satu tangkapan layar.
 
 | Field | Tipe | Wajib | Batasan |
 |---|---|---|---|
-| `platform` | string | ya | 1–50 karakter |
 | `image` | file | ya | JPG/PNG/WEBP, ≤ 15 MB |
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/analyze/image \
   -H "X-API-Token: <CEGAHSCAM_API_TOKEN>" \
-  -F "platform=WhatsApp" -F "image=@bukti.png;type=image/png"
+  -F "image=@bukti.png;type=image/png"
 ```
 
 Respons `200`: bentuk `AnalysisResponse`. `official_contact` diisi bila teks fakta `reasons` hasil pembacaan gambar menyebut nama bank di whitelist (tanpa memindai `recommendations` dan tanpa OJK); selain itu `null`.

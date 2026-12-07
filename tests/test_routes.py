@@ -61,7 +61,6 @@ def test_analyze_text_rejects_overlong_content(client, fake_openrouter):
 def test_analyze_image_returns_analysis_without_contact(client, fake_openrouter):
     response = client.post(
         "/api/v1/analyze/image",
-        data={"platform": "WhatsApp"},
         files={"image": ("bukti.png", make_png(), "image/png")},
     )
 
@@ -71,10 +70,20 @@ def test_analyze_image_returns_analysis_without_contact(client, fake_openrouter)
     assert body["official_contact"] is None
 
 
-def test_analyze_image_rejects_non_image(client, fake_openrouter):
+def test_analyze_image_ignores_extra_platform_field(client, fake_openrouter):
     response = client.post(
         "/api/v1/analyze/image",
         data={"platform": "WhatsApp"},
+        files={"image": ("bukti.png", make_png(), "image/png")},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["risk_score"] == 80
+
+
+def test_analyze_image_rejects_non_image(client, fake_openrouter):
+    response = client.post(
+        "/api/v1/analyze/image",
         files={"image": ("bukti.txt", b"hello", "text/plain")},
     )
     assert response.status_code == 400
@@ -84,7 +93,6 @@ def test_analyze_image_rejects_oversized_file(client, fake_openrouter):
     oversized = b"\x00" * (15 * 1024 * 1024 + 1)
     response = client.post(
         "/api/v1/analyze/image",
-        data={"platform": "WhatsApp"},
         files={"image": ("besar.png", oversized, "image/png")},
     )
     assert response.status_code == 413
@@ -353,7 +361,6 @@ def test_analyze_image_extracts_bank_from_reasons(client, monkeypatch):
     monkeypatch.setattr(AIService, "_call_openrouter", fake_call)
     response = client.post(
         "/api/v1/analyze/image",
-        data={"platform": "WhatsApp"},
         files={"image": ("bukti.png", make_png(), "image/png")},
     )
     assert response.status_code == 200

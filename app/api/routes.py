@@ -36,11 +36,10 @@ async def analyze_text(
 
 @router.post("/analyze/image", response_model=AnalysisResponse, tags=["Analysis"])
 async def analyze_image(
-    platform: str = Form(..., min_length=1, max_length=50),
     image: UploadFile = File(...),
     ai_service: AIService = Depends(get_ai_service)
 ):
-    raw_dict = await ai_service.analyze_text_and_image(f"Platform: {platform}", image)
+    raw_dict = await ai_service.analyze_text_and_image("", image)
     return AnalysisResponse(**raw_dict)
 
 @router.post("/analyze/phone", response_model=AnalysisResponse, tags=["Analysis"])

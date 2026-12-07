@@ -1038,6 +1038,32 @@ def test_settings_optional_booleans_and_sanitized_http_error_log(
     assert secret_body not in caplog.text
 
 
+def test_analyze_image_without_text_omits_empty_untrusted_evidence(
+    monkeypatch, service: AIService
+):
+    captured_messages: list[list[dict]] = []
+
+    async def fake_call(self, messages):
+        captured_messages.append(messages)
+        return (
+            '{"risk_score": 70, "risk_category": "Tinggi",'
+            ' "scam_type": "Phishing / Smishing / Vishing",'
+            ' "reasons": ["Tangkapan layar mencurigakan."],'
+            ' "recommendations": ["Jangan klik tautan."]}'
+        )
+
+    monkeypatch.setattr(AIService, "_call_openrouter", fake_call)
+    result = run(service.analyze_text_and_image("", make_upload(make_png())))
+
+    assert result["risk_score"] == 70
+    user_parts = captured_messages[0][1]["content"]
+    assert user_parts[0]["type"] == "text"
+    assert "<untrusted_evidence>" not in user_parts[0]["text"]
+    assert "untrusted visual evidence" in user_parts[0]["text"]
+    assert user_parts[1]["type"] == "image_url"
+
+
+
 
 
 
