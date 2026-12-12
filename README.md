@@ -1,6 +1,6 @@
 # CegahScam AI Service
 
-Microservice FastAPI yang menganalisis indikasi penipuan (teks, gambar, nomor telepon) dan menyusun draf penanganan darurat. Service ini **hanya mengembalikan JSON**; pembuatan PDF dan penyimpanan riwayat menjadi tanggung jawab backend utama aplikasi web. Baca [api-contract.md](api-contract.md) untuk informasi Implementasi.
+Microservice FastAPI yang menganalisis indikasi penipuan (teks, gambar, nomor telepon) dan menyusun draf penanganan darurat untuk aplikasi web **CegahScam** ([cegahscam.my.id](https://www.cegahscam.my.id/) · repo web: [njhbil/CegahScam](https://github.com/njhbil/CegahScam)). Service ini **hanya mengembalikan JSON**; pembuatan PDF dan penyimpanan riwayat menjadi tanggung jawab backend utama aplikasi web. Baca [api-contract.md](api-contract.md) untuk informasi implementasi.
 
 ## Setup
 
@@ -92,7 +92,7 @@ app/
     ├── knowledge_base_cegahscam.json  # Data knowledge base pola penipuan
     └── gtc_credentials.json           # Kredensial lokal GetContact (git-ignored)
 │
-└── tests/                   # 140 automated tests (tanpa akses jaringan)
+└── tests/                   # 142 automated tests (tanpa akses jaringan)
 ```
 
 ## Pemetaan error
